@@ -60,11 +60,11 @@
 * `.QmlMessage`
 
 *Subobjects:*
-* `.audio`: Access audio properties.
 * `.input`: Access input properties.
-* `.playlist`: Access playlist properties.
-* `.subtitle`: Access subtitle properties.
+* `.audio`: Access audio properties.
 * `.video`: Access video properties.
+* `.subtitle`: Access subtitle properties.
+* `.playlist`: Access playlist properties.
 * `.mediaDescription`: Access current media info properties.
 
 ##Audio object
