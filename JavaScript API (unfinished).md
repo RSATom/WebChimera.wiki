@@ -67,6 +67,19 @@
 * `.playlist`: Access playlist properties.
 * `.mediaDescription`: Access current media info properties.
 
+##Input object
+
+*Read only properties:*
+* `.input.length`: length of the input file in number of milliseconds. 0 is returned for 'live' streams or clips whose length cannot be determined by VLC. It returns -1 if no input is playing. 
+* `.input.fps`: frames per second returned as a float (typically 60.0, 50.0, 23.976, etc...).
+* `.input.hasVout`: a boolean that returns true when the video is being displayed, it returns false when video is not displayed.
+* `.input.state`: returns current state.
+
+*Read/write properties:*
+* `.input.position`: normalized position in multimedia stream item given as a float value between [0.0 - 1.0].
+* `.input.time`: the absolute position in time given in milliseconds, this property can be used to seek through the stream.
+* `.input.rate`: input speed given as float (1.0 for normal speed, 0.5 for half speed, 2.0 for twice as fast, etc.).
+
 ##Audio object
 
 *Read only attributes:*
