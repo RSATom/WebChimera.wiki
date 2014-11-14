@@ -174,3 +174,13 @@
 
 *Subobjects:*
 * `.playlist.items`: return the playlist items collection.
+
+##Playlist items object
+
+*Read only properties:*
+* `.playlist.items.count`: number of items currently in the playlist.
+
+*Methods:*
+* `.playlist.items.clear()`: empty the current playlist, all items will be deleted from the playlist.
+* `.playlist.items.remove(i)`: remove the item whose identifier is i from playlist.
+* `.playlist.items[i]`: return MediaDescription object for i-th item.
