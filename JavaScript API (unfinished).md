@@ -80,6 +80,37 @@
 * `.input.time`: the absolute position in time given in milliseconds, this property can be used to seek through the stream.
 * `.input.rate`: input speed given as float (1.0 for normal speed, 0.5 for half speed, 2.0 for twice as fast, etc.).
 
+##Video object
+
+*Read only properties:*
+* `.video.width`: returns the horizontal size of the video.
+* `.video.height`: returns the vertical size of the video.
+* `.video.trackCount`
+
+*Read/write properties:*
+* `.video.track`:
+* `.video.aspectRatio`: get and set the aspect ratio to use in the video screen. The property takes a string as input value. Typical values are: "1:1", "4:3", "16:9", "16:10", "221:100" and "5:4" 
+* `.video.crop`:
+* `.video.contrast`:
+* `.video.brightness`:
+* `.video.hue`:
+* `.video.saturation`:
+* `.video.gamma`:
+* `.video.subtitle`: get and set the subtitle track to show on the video screen. The property takes an integer as input value [1..65535]. If subtitle track is set to 0, the subtitles will be disabled. If set to a value outside the current subtitle tracks range, then it will return -1. 
+* `.video.teletext`: get and set teletext page to show on the video stream. This will only work if a teletext elementary stream is available in the video stream. The property takes an integer as input value [0..999] for indicating the teletext page to view, setting the value to 0 means hide teletext. On error it will return -1.
+* `.video.fullscreen`: when set to true the video will be displayed in fullscreen mode, when set to false the video will be shown inside the video output size.
+
+  note: contrast/brightness/hue/saturation/gamma is valid only with adjust-filter=true startup option.
+
+*Methods:*
+* `.video.toggleTeletext()`: toggle the teletext page to overlay transparent or not, based on the previous setting.
+* `.video.toggleFullscreen()`: toggle the fullscreen mode based on the previous setting.
+
+*Subobjects:*
+* `.video.marquee`: Access marquee video filter properties.
+* `.video.logo`: Access logo video filter properties.
+* `.video.deinterlace`:
+
 ##Audio object
 
 *Read only attributes:*
