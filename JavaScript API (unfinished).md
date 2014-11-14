@@ -143,3 +143,34 @@
 
 *Methods:*
 * `.subtitle.description(i)`: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
+
+##Playlist object
+
+*Read only attributes:*
+* `.playlist.Normal`: play till last item.
+* `.playlist.Loop`: infinite repeat all items.
+* `.playlist.Single`: play current playlist item and stop.
+
+*Read only properties:*
+* `.playlist.itemCount`: number that returns the amount of items currently in the playlist.
+* `.playlist.isPlaying`: a boolean that returns true if the current playlist item is playing and false when it is not playing.
+* `.playlist.currentItem`: returns current item index.
+
+*Read/write properties:*
+* `.playlist.mode`: playlist mode.
+
+*Methods:*
+* `.playlist.add(mrl)`: add a playlist item.
+* `.playlist.addWithOptions(mrl, options)`: add a playlist item with options.
+* `.playlist.play()`: start playing the current playlist item.
+* `.playlist.playItem(i)`: start playing the item whose identifier is i.
+* `.playlist.pause()`:
+* `.playlist.togglePause()`: toggle the pause state for the current playlist item.
+* `.playlist.stop()`: stop playing the current playlist item.
+* `.playlist.next()`: iterate to the next playlist item.
+* `.playlist.prev()`: iterate to the previous playlist item.
+* `.playlist.clear()`: empty the current playlist, all items will be deleted from the playlist.
+* `.playlist.removeItem(i)`: remove the item from playlist whose identifier is i.
+
+*Subobjects:*
+* `.playlist.items`: return the playlist items collection.
