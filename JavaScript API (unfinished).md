@@ -99,7 +99,7 @@
 * `.video.teletext`: get and set teletext page to show on the video stream. This will only work if a teletext elementary stream is available in the video stream. The property takes an integer as input value [0..999] for indicating the teletext page to view, setting the value to 0 means hide teletext. On error it will return -1.
 * `.video.fullscreen`: when set to true the video will be displayed in fullscreen mode, when set to false the video will be shown inside the video output size.
 
-  note: contrast/brightness/hue/saturation/gamma is valid only with adjust-filter=true startup option.
+  *note*: contrast/brightness/hue/saturation/gamma is valid only with adjust-filter=true startup option.
 
 *Methods:*
 * `.video.toggleTeletext()`: toggle the teletext page to overlay transparent or not, based on the previous setting.
