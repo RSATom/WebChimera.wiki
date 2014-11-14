@@ -85,7 +85,7 @@
 *Read only properties:*
 * `.video.width`: returns the horizontal size of the video.
 * `.video.height`: returns the vertical size of the video.
-* `.video.trackCount`
+* `.video.count`
 
 *Read/write properties:*
 * `.video.track`:
@@ -121,7 +121,7 @@
 * `.audio.Dolby`
 
 *Read only properties:*
-* `.audio.trackCount`: returns the number of audio track available.
+* `.audio.count`: returns the number of audio track available.
 
 *Read/write properties:*
 * `.audio.track`: a value between [1-65535] which indicates the audio track to play or that is playing. a value of 0 means the audio is/will be disabled.
