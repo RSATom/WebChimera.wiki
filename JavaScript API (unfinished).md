@@ -61,8 +61,8 @@
 
 *Subobjects:*
 * `.input`: Access input properties.
-* `.audio`: Access audio properties.
 * `.video`: Access video properties.
+* `.audio`: Access audio properties.
 * `.subtitle`: Access subtitle properties.
 * `.playlist`: Access playlist properties.
 * `.mediaDescription`: Access current media info properties.
@@ -110,6 +110,44 @@
 * `.video.logo`: Access logo video filter properties.
 * `.video.deinterlace`:
 
+##Marquee Object
+
+*Read/write properties:*
+* `.video.marquee.text`: display my text on the screen.
+* `.video.marquee.color`: change the text color. val is the new color to use (WHITE=0x000000, BLACK=0xFFFFFF, RED=0xFF0000, GREEN=0x00FF00, BLUE=0x0000FF...).
+* `.video.marquee.opacity`: change the text opacity, val is defined from 0 (completely transparent) to 255 (completely opaque).
+* `.video.marquee.position`: change the text position ('center', 'left', 'right', 'top', 'top-left', 'top-right', 'bottom', 'bottom-left', 'bottom-right').
+* `.video.marquee.refresh`: change the marquee refresh period.
+* `.video.marquee.size`: val define the new size for the text displayed on the screen. If the text is bigger than the screen then the text is not displayed.
+* `.video.marquee.timeout`: change the timeout value. val is defined in ms, but 0 value correspond to unlimited.
+* `.video.marquee.x`: change text abscissa.
+* `.video.marquee.y`: change text ordinate.
+
+*Methods:*
+* `.video.marquee.enable()`: enable marquee filter.
+* `.video.marquee.disable()`: disable marquee filter.
+
+##Logo Object
+
+*Read/write properties:*
+* `.video.logo.position`: change the text position ('center', 'left', 'right', 'top', 'top-left', 'top-right', 'bottom', 'bottom-left', 'bottom-right').
+* `.video.logo.opacity`: change the picture opacity, val is defined from 0 (completely transparent) to 255 (completely opaque).
+* `.video.logo.delay`: display each picture for a duration of 1000 ms (default) before displaying the next picture.
+* `.video.logo.repeat`: number of loops for picture animation (-1=continuous, 0=disabled, n=n-times). The default is -1 (continuous).
+* `.video.logo.x`: change the x-offset for displaying the picture counting from top-left on the screen.
+* `.video.logo.y`: change the y-offset for displaying the picture counting from top-left on the screen.
+
+*Methods:*
+* `.video.logo.enable()`: enable logo video filter.
+* `.video.logo.disable()`: disable logo video filter.
+* `.video.logo.file('file.png')`: display my file.png as logo on the screen.
+
+##Deinterlace Object
+
+*Methods:*
+* `.video.deinterlace.enable( 'mode' )`: enable deinterlacing with 'mode'. You can enable it with 'blend', 'bob', 'discard', 'linear', 'mean', 'x', 'yadif' or 'yadif2x' mode. Enabling too soon deinterlacing may cause some problems. You have to wait that all variable are available before enabling it.
+* `.video.deinterlace.disable()`: disable deinterlacing.
+
 ##Audio object
 
 *Read only attributes:*
@@ -132,6 +170,17 @@
 *Methods:*
 * `.audio.toggleMute()`: boolean toggle that mutes and unmutes the audio based upon the previous state.
 * `.audio.description(i)`: give the i-th audio track name. 0 corresponds to disable and 1 to the first audio track.
+
+##Subtitle object
+
+*Read only properties:*
+* `.subtitle.count`: returns the number of subtitle available.
+
+*Read/write properties:*
+* `.subtitle.track`: get and set the subtitle track to show on the video screen. The property takes an integer as input value [1..65535]. If subtitle track is set to 0, the subtitles will be disabled. If set to a value outside the current subtitle tracks range, then it will return -1.
+
+*Methods:*
+* `.subtitle.description(i)`: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
 
 ##Subtitle object
 
@@ -184,3 +233,27 @@
 * `.playlist.items.clear()`: empty the current playlist, all items will be deleted from the playlist.
 * `.playlist.items.remove(i)`: remove the item whose identifier is i from playlist.
 * `.playlist.items[i]`: return MediaDescription object for i-th item.
+
+##MediaDescription Object
+
+*Read only properties:*
+* `.mediaDescription.artist`: returns artist meta information field.
+* `.mediaDescription.genre`: returns genre meta information field.
+* `.mediaDescription.copyright`: returns copyright meta information field.
+* `.mediaDescription.album`: returns album meta information field.
+* `.mediaDescription.trackNumber`: returns trackNumber meta information field.
+* `.mediaDescription.description`: returns description meta information field.
+* `.mediaDescription.rating`: returns rating meta information field.
+* `.mediaDescription.date`: returns date meta information field.
+* `.mediaDescription.URL`: returns URL meta information field.
+* `.mediaDescription.language`: returns language meta information field.
+* `.mediaDescription.nowPlaying`: returns nowPlaying meta information field.
+* `.mediaDescription.publisher`: returns publisher meta information field.
+* `.mediaDescription.encodedBy`: returns encodedBy meta information field.
+* `.mediaDescription.artworkURL`: returns artworkURL meta information field.
+* `.mediaDescription.trackID`: returns trackID meta information field.
+* `.mediaDescription.mrl`:
+
+*Read/write properties:*
+* `.mediaDescription.title`: returns title meta information field.
+* `.mediaDescription.setting`: returns setting meta information field.
