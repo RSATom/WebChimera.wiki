@@ -177,17 +177,6 @@
 *Methods:*
 * `.subtitle.description(i)`: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
 
-##Subtitle object
-
-*Read only properties:*
-* `.subtitle.count`: returns the number of subtitle available.
-
-*Read/write properties:*
-* `.subtitle.track`: get and set the subtitle track to show on the video screen. The property takes an integer as input value [1..65535]. If subtitle track is set to 0, the subtitles will be disabled. If set to a value outside the current subtitle tracks range, then it will return -1.
-
-*Methods:*
-* `.subtitle.description(i)`: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
-
 ##Playlist object
 
 *Read only attributes:*
