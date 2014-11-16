@@ -187,9 +187,9 @@
 *Read only properties:*
 * `.playlist.itemCount`: number that returns the amount of items currently in the playlist.
 * `.playlist.isPlaying`: a boolean that returns true if the current playlist item is playing and false when it is not playing.
-* `.playlist.currentItem`: returns current item index.
 
 *Read/write properties:*
+* `.playlist.currentItem`: returns current item index.
 * `.playlist.mode`: playlist mode.
 
 *Methods:*
