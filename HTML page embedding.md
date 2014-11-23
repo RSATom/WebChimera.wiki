@@ -1,12 +1,24 @@
-##HTML page embedding
+##Native Mode
 ```
 <object type="application/x-chimera-plugin" width="320" height="240">
-<param name="debug" value="false" />
+<param name="debug" value="true" />
 </object>
 ```
-*Parameters:*
+###Native Mode specific parameters
 * `qml`:
 * `qmlsrc`: qml source url.
+
+##FBVLC Mode
+```
+<object type="application/x-fb-vlc" width="320" height="240">
+<param name="windowless" value="true" />
+</object>
+```
+
+###FBVLC Mode specific parameters
+* `windowless`: Specifies whether windowed or windowless mode is used. Default: 'false'.
+
+##Parameters
 * `autoplay`, `autostart`: Specifies whether the plugin starts playing on load. Default: 'true'.
 * `allowfullscreen`, `allowfullscreen`, `allow-fullscreen`, `fullscreenenabled`, `fullscreen-enabled`: Specifies whether the user can switch into fullscreen mode. Default: 'true'.
 * `bgcolor`: Specifies the background color of the video player. Default: '#000000'.

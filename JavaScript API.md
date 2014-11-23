@@ -16,10 +16,10 @@
 * `.playing`
 * `.length`
 * `.state`: returns current state.
-* `.qmlError`
+* `.qmlError` (*[Native mode](HTML-page-embedding#native-mode) only*)
 
 *Read/write properties:*
-* `.qml`
+* `.qml` (*[Native mode](HTML-page-embedding#native-mode) only*)
 * `.position`
 * `.time`
 * `.volume`
@@ -33,7 +33,7 @@
 * `.stop()`
 * `.toggleMute()`
 * `.toggleFullscreen()`
-* `.emitJsMessage( message )`
+* `.emitJsMessage( message )` (*[Native mode](HTML-page-embedding#native-mode) only*)
 
 *Events:*
 * `.MediaPlayerMediaChanged`
@@ -52,7 +52,7 @@
 * `.MediaPlayerSeekableChanged( seekable )`: media seekable flag has changed.
 * `.MediaPlayerPausableChanged( pausable )`: media pausable flag has changed.
 * `.MediaPlayerLengthChanged`
-* `.QmlMessage`
+* `.QmlMessage` (*[Native mode](HTML-page-embedding#native-mode) only*)
 
 *Subobjects:*
 * `.input`: Access input properties.
