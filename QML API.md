@@ -245,6 +245,12 @@
 
 ##VlcVideoSurface
 
+*enum `FillMode`:*
+* `Stretch`
+* `PreserveAspectFit`
+* `PreserveAspectCrop`
+
 *Read/write properties:*
 
+* `fillMode` (+`fillModeChanged` signal): *from WebChimera v0.2*
 * `source` (+`sourceChanged` signal): source VlcPlayer object.
