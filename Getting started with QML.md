@@ -1,4 +1,4 @@
-# QML
+## Getting started with QML
 
 QML (Qt Meta-Object Language) is a simple declarative language based on JavaScript. We assume that most people who want to use WebChimera came from HTML/CSS/JavaScript world so since plugin uses QML for player UI customization lets take a short tour of QML by creating a simple player skin.
 
