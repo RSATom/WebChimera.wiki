@@ -31,17 +31,17 @@ Rectangle {
         source: vlcPlayer
         anchors.fill: parent
 
-	MouseArea {
-		anchors.fill: parent;
-		onClicked: vlcPlayer.togglePause();
-	}
-        
+        MouseArea {
+            anchors.fill: parent;
+            onClicked: vlcPlayer.togglePause();
+        }
+
         Rectangle {
-                id: ppBtn
-                color: 'white'
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 20
+            id: ppBtn
+            color: 'white'
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 20
         }
     }
 }
@@ -57,22 +57,22 @@ Rectangle {
         source: vlcPlayer
         anchors.fill: parent
 
-	MouseArea {
-		anchors.fill: parent;
-		onClicked: vlcPlayer.togglePause();
-	}
-        
-        Rectangle {
-                id: ppBtn
-                color: 'white'
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 20
+        MouseArea {
+            anchors.fill: parent;
+            onClicked: vlcPlayer.togglePause();
+        }
 
-                MouseArea {
-                        anchors.fill: parent
-                        onClicked: vlcPlayer.togglePause() 
-                }
+        Rectangle {
+            id: ppBtn
+            color: 'white'
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 20
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: vlcPlayer.togglePause()
+            }
         }
     }
 }
@@ -88,28 +88,28 @@ Rectangle {
         source: vlcPlayer
         anchors.fill: parent
 
-	MouseArea {
-		anchors.fill: parent;
-		onClicked: vlcPlayer.togglePause();
-	}
-        
+        MouseArea {
+            anchors.fill: parent;
+            onClicked: vlcPlayer.togglePause();
+        }
+
         Rectangle {
-                id: ppBtn
-                color: 'white'
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 20
+            id: ppBtn
+            color: 'white'
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 20
 
-                MouseArea {
-                        anchors.fill: parent
-                        onClicked: vlcPlayer.togglePause() 
-                }
+            MouseArea {
+                anchors.fill: parent
+                onClicked: vlcPlayer.togglePause()
+            }
 
-                Connections {
-                        target: vlcPlayer
-                        onMediaPlayerPlaying: ppBtn.color = 'green'
-                        onMediaPlayerPaused: ppBtn.color = 'red'
-                }
+            Connections {
+                target: vlcPlayer
+                onMediaPlayerPlaying: ppBtn.color = 'green'
+                onMediaPlayerPaused: ppBtn.color = 'red'
+            }
         }
     }
 }
