@@ -11,10 +11,10 @@ Rectangle {
         source: vlcPlayer
         anchors.fill: parent
 
-	MouseArea {
-		anchors.fill: parent;
-		onClicked: vlcPlayer.togglePause();
-	}
+        MouseArea {
+            anchors.fill: parent;
+            onClicked: vlcPlayer.togglePause();
+        }
     }
 }
 ```
