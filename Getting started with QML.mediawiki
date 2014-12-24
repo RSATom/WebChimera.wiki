@@ -1,6 +1,6 @@
 QML (Qt Meta-Object Language) is a simple declarative language based on JavaScript. We assume that most people who want to use WebChimera came from HTML/CSS/JavaScript world so since plugin uses QML for player UI customization lets take a short tour of QML by creating a simple player skin.
 
-For the start lets look at the [basic skin](http://editor.webchimera.org/basic).
+For the start lets look at the [http://editor.webchimera.org/basic basic skin].
 ```qml
 Rectangle {
     id: bg
@@ -18,7 +18,7 @@ Rectangle {
     }
 }
 ```
-First of all you need to be familiar with concept of anchors. You can find an [easy to go guide](http://qt-project.org/doc/qt-5/qtquick-positioning-anchors.html) on [Qt official site](http://qt-project.org).
+First of all you need to be familiar with concept of anchors. You can find an [http://qt-project.org/doc/qt-5/qtquick-positioning-anchors.html easy to go guide] on [http://qt-project.org Qt official site].
 
 Now in order to provide button for play/pause behaviour lets add one more rectangle
 ```qml
@@ -77,7 +77,7 @@ Rectangle {
     }
 }
 ```
-To achieve toggle pause functionality we added a [MouseArea](http://qt-project.org/doc/qt-4.8/qml-mousearea.html) element to hold user clicks. All going ok, but we want our button to change depending on player state. From [QML API reference](https://github.com/RSATom/WebChimera/wiki/QML-API) we know that ```vlcPlayer``` object have ```mediaPlayerPlaying``` and ```mediaPlayerPaused``` events. Lets connect our button with these ones. We can achieve this with [Connections element](http://qt-project.org/doc/qt-5/qml-qtqml-connections.html) as you can see in following code example.
+To achieve toggle pause functionality we added a [http://qt-project.org/doc/qt-4.8/qml-mousearea.html MouseArea] element to hold user clicks. All going ok, but we want our button to change depending on player state. From [https://github.com/RSATom/WebChimera/wiki/QML-API QML API reference] we know that ```vlcPlayer``` object have ```mediaPlayerPlaying``` and ```mediaPlayerPaused``` events. Lets connect our button with these ones. We can achieve this with [http://qt-project.org/doc/qt-5/qml-qtqml-connections.html Connections element] as you can see in following code example.
 ```qml
 Rectangle {
     id: bg
