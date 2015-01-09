@@ -9,6 +9,8 @@
 * `qmlsrc`: qml source url.
 
 ##FBVLC Mode
+_supported only on Windows platform for now_
+
 ```
 <object type="application/x-fb-vlc" width="320" height="240">
 <param name="windowless" value="true" />
@@ -22,7 +24,7 @@
 * `autoplay`, `autostart`: Specifies whether the plugin starts playing on load. Default: 'true'.
 * `allowfullscreen`, `allowfullscreen`, `allow-fullscreen`, `fullscreenenabled`, `fullscreen-enabled`: Specifies whether the user can switch into fullscreen mode. Default: 'true'.
 * `bgcolor`: Specifies the background color of the video player. Default: '#000000'.
-* `network-caching`: Specifies ñaching value for network resources, in milliseconds.
+* `network-caching`: Specifies Ã±aching value for network resources, in milliseconds.
 * `mute`: Specifies whether the audio volume is initially muted. Default: 'false'.
 * `loop`, `autoloop`: Specifies whether the video loops on end. Default: 'false'.
 * `target`, `mrl`, `filename`, `src`: Specifies the source location of the media to load.
