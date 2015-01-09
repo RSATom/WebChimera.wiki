@@ -27,9 +27,12 @@ _supported only on Windows platform for now_
 * `network-caching`: Specifies ñaching value for network resources, in milliseconds.
 * `mute`: Specifies whether the audio volume is initially muted. Default: 'false'.
 * `loop`, `autoloop`: Specifies whether the video loops on end. Default: 'false'.
-* `target`, `mrl`, `filename`, `src`: Specifies the source location of the media to load.
+* `target`, `mrl`, `filename`: Specifies the source location of the media to load.
 * `adjust-filter`: Specifies whether 'adjust' video filter is enabled (same as libvlc '--video-filter=adjust' option). Default: 'false'.
 * `marquee-filter`: Specifies whether 'marquee' filter is enabled (same as libvlc '--sub-filter=marq' option). Default: 'false'.
 * `logo-filter`: Specifies whether 'logo' filter is enabled (same as libvlc '--sub-filter=logo' option). Default: 'false'.
 * `debug`: Specifies whether debug mode is enabled (same as libvlc '--vvv' option). Default: 'false'.
 * `use-proxy`: Specifies whether http proxy setting from browser will be used. Default: 'true'.
+
+##Deperecated Parameters
+* `src` - since it has some issues with Safari on OS X platform.
