@@ -215,6 +215,7 @@
 * `prev()`: iterate to the previous playlist item.
 * `clear()`: empty the current playlist, all items will be deleted from the playlist.
 * `removeItem(i)`: remove the item from playlist whose identifier is i.
+* `advanceItem(i, count)`: change item position within playlist. (_from WebChimera v.0.2.3_)
 
 *Subobjects:*
 * `items`: return the collection of VlcMediaDesc objects for playlist items.
