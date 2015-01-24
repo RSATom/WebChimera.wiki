@@ -204,7 +204,7 @@
 * `.playlist.prev()`: iterate to the previous playlist item.
 * `.playlist.clear()`: empty the current playlist, all items will be deleted from the playlist.
 * `.playlist.removeItem(i)`: remove the item from playlist whose identifier is i.
-* `.playlist.advanceItem(i, count)`: change item position within playlist. (_from WebChimera v.0.2.3_)
+* `.playlist.advanceItem(i, count)`: change item position within playlist. (_from v.0.2.3_)
 
 *Subobjects:*
 * `.playlist.items`: return the playlist items collection.
@@ -238,7 +238,7 @@
 * `.mediaDescription.artworkURL`: returns artworkURL meta information field.
 * `.mediaDescription.trackID`: returns trackID meta information field.
 * `.mediaDescription.mrl`:
-* `.mediaDescription.disabled`: allow skip playlist item on `next()`/`prev()`. (_from WebChimera v0.2.3_)
+* `.mediaDescription.disabled`: allow skip playlist item on `next()`/`prev()`. (_from v0.2.3_)
 
 *Read/write properties:*
 * `.mediaDescription.title`: returns title meta information field.
