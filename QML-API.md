@@ -242,6 +242,7 @@
 *Read/write properties:*
 * `title` (+`titleChanged` signal): returns title meta information field.
 * `setting`: returns setting meta information field.
+* `disabled`: allow skip playlist item on next/prev. (_from WebChimera v0.2.3_)
 
 ##VlcVideoSurface
 
@@ -252,5 +253,5 @@
 
 *Read/write properties:*
 
-* `fillMode` (+`fillModeChanged` signal): *from WebChimera v0.2*
+* `fillMode` (+`fillModeChanged` signal): (_from WebChimera v0.2_)
 * `source` (+`sourceChanged` signal): source VlcPlayer object.
