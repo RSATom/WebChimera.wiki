@@ -47,7 +47,7 @@
 * `.MediaPlayerEncounteredError`: vlc has encountered an error and is unable to continue.
 * `.MediaPlayerEndReached`: vlc has reached the end of current playlist.
 * `.MediaPlayerStopped`:
-* `.MediaPlayerTimeChanged( seconds )`: time has changed.
+* `.MediaPlayerTimeChanged( time )`: time has changed. `time` is in milliseconds.
 * `.MediaPlayerPositionChanged( position )`: media position has changed.
 * `.MediaPlayerSeekableChanged( seekable )`: media seekable flag has changed.
 * `.MediaPlayerPausableChanged( pausable )`: media pausable flag has changed.
