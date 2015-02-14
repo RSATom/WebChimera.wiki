@@ -62,7 +62,7 @@
 * `mediaPlayerEndReached`: vlc has reached the end of current playlist.
 * `mediaPlayerStopped`:
 * `mediaPlayerTitleChanged`:
-* `mediaPlayerTimeChanged( seconds )`: time has changed.
+* `mediaPlayerTimeChanged( time )`: time has changed. `time` is in milliseconds.
 * `mediaPlayerPositionChanged( position )`: media position has changed.
 * `mediaPlayerSeekableChanged( seekable )`: media seekable flag has changed.
 * `mediaPlayerPausableChanged( pausable )`: media pausable flag has changed.
