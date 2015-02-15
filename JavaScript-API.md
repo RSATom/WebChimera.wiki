@@ -238,8 +238,8 @@
 * `.mediaDescription.artworkURL`: returns artworkURL meta information field.
 * `.mediaDescription.trackID`: returns trackID meta information field.
 * `.mediaDescription.mrl`:
-* `.mediaDescription.disabled`: allow skip playlist item on `next()`/`prev()`. (_from v0.2.3_)
 
 *Read/write properties:*
 * `.mediaDescription.title`: returns title meta information field.
 * `.mediaDescription.setting`: returns setting meta information field.
+* `.mediaDescription.disabled`: allow skip playlist item on `next()`/`prev()`. (_from v0.2.3_)
