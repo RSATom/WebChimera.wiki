@@ -9,11 +9,13 @@
 * `fullscreen` (+`fullscreenChanged` signal)
 
 *Signals:*
-* `jsMessage( message )`
+* `jsMessage( message )`:
 
 *Functions:*
 * `toggleFullscreen()`
 * `fireQmlMessage( message )`
+* `fireQmlStringMessage( int type, string message )`: (_from v.0.2.4_)
+* `fireQmlNumberMessage( int type, int arg1, int arg2 )`: (_from v.0.2.4_)
 
 ##VlcPlayer, VlcMmPlayer
 
@@ -172,6 +174,7 @@
 * `mute`: boolean value to mute and unmute the audio.
 * `volume`: a value between [0-200] which indicates a percentage of the volume.
 * `channel`: integer value between [1-5] that indicates which audio channel mode is used.
+* `delay`: (_from v.0.2.4_)
 
 *Methods:*
 * `toggleMute()`: boolean toggle that mutes and unmutes the audio based upon the previous state.
@@ -184,6 +187,7 @@
 
 *Read/write properties:*
 * `track`: get and set the subtitle track to show on the video screen. The property takes an integer as input value [1..65535]. If subtitle track is set to 0, the subtitles will be disabled. If set to a value outside the current subtitle tracks range, then it will return -1.
+* `delay`: (_from v.0.2.4_)
 
 *Methods:*
 * `description(i)`: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
