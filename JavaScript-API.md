@@ -52,7 +52,9 @@
 * `.MediaPlayerSeekableChanged( seekable )`: media seekable flag has changed.
 * `.MediaPlayerPausableChanged( pausable )`: media pausable flag has changed.
 * `.MediaPlayerLengthChanged`
-* `.QmlMessage` (*[Native mode](HTML-page-embedding#native-mode) only*)
+* `.QmlMessage( string message )` (*[Native mode](HTML-page-embedding#native-mode) only*)
+* `.QmlStringMessage( int type, string message )` (_[Native mode](HTML-page-embedding#native-mode) only_, _from v.0.2.4_)
+* `.QmlNumberMessage( int type, int arg1, int arg2 )` (_[Native mode](HTML-page-embedding#native-mode) only_, _from v.0.2.4_)
 
 *Subobjects:*
 * `.input`: Access input properties.
@@ -161,6 +163,7 @@
 * `.audio.mute`: boolean value to mute and unmute the audio.
 * `.audio.volume`: a value between [0-200] which indicates a percentage of the volume.
 * `.audio.channel`: integer value between [1-5] that indicates which audio channel mode is used.
+* `.audio.delay`: (_from v.0.2.4_)
 
 *Methods:*
 * `.audio.toggleMute()`: boolean toggle that mutes and unmutes the audio based upon the previous state.
@@ -173,6 +176,7 @@
 
 *Read/write properties:*
 * `.subtitle.track`: get and set the subtitle track to show on the video screen. The property takes an integer as input value [1..65535]. If subtitle track is set to 0, the subtitles will be disabled. If set to a value outside the current subtitle tracks range, then it will return -1.
+* `.audio.delay`: (_from v.0.2.4_)
 
 *Methods:*
 * `.subtitle.description(i)`: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
