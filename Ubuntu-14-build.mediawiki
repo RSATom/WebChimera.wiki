@@ -1,0 +1,3 @@
+# <code>sudo apt-get install build-essential cmake git libvlc-dev qt5-default qtdeclarative5-dev qtdeclarative5-qtquick2-plugin qtdeclarative5-quicklayouts-plugin</code>
+# <code>git checkout --recursive https://github.com/RSATom/WebChimera.git && cd WebChimera</code>
+# <code>make && sudo make install</code>
