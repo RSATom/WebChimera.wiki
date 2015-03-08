@@ -5,7 +5,7 @@
 # Download latest Qt sources: [http://download.qt-project.org/official_releases/qt/5.4/5.4.1/single/qt-everywhere-opensource-src-5.4.1.zip];
 # Patch Qt with patches from [https://github.com/RSATom/WebChimera/tree/master/patches];
 # Run Git Bash;
-# Run <code>git clone --recursive https://github.com/RSATom/WebChimera.git && cd WebChimera</code>
+# Run <code>git clone --recursive https://github.com/RSATom/WebChimera.git</code>
 # Run "Developer Command Prompt for VS2013";
 # Configure Qt with command from [https://github.com/RSATom/WebChimera/blob/master/winqtconfigure.bat];
 # Build and install Qt with <code>nmake</code> and <code>nmake install</code>;
