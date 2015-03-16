@@ -6,10 +6,11 @@
 # Patch Qt with patches from [https://github.com/RSATom/WebChimera/tree/master/patches];
 # Run Git Bash;
 # Run <code>git clone --recursive https://github.com/RSATom/WebChimera.git</code>
+   # If deps\FireBreath failed to download - clone it: https://github.com/firebreath/FireBreath.git and copy to deps\fireBreath
 # Run "Developer Command Prompt for VS2013";
 # Configure Qt with command from [https://github.com/RSATom/WebChimera/blob/master/winqtconfigure.bat];
 # Build and install Qt with <code>nmake</code> and <code>nmake install</code>;
-# Set <code>QTDIR</code> environment variable to Qt root folder;
+# Set <code>QTDIR</code> environment variable to Qt root folder(c:\Qt-5.4.0-static\bin);
 # Change current directory to WebChimera sources root folder;
 # Run <code>prep_vc2013.bat</code>;
 # Open <code>FireBreath.sln</code> from <code>build_win_vc2013</code> in Visual Studio and build it.
