@@ -10,4 +10,4 @@
 # Build and install Qt with <code>nmake</code> and <code>nmake install</code>;
 # Set <code>QTDIR</code> environment variable to Qt root folder;
 # Run <code>prep_vc2013.bat</code> from WebChimera root folder;
-# Open <code>FireBreath.sln</code> from <code>build_win_vc2013</code> in Visual Studio and build it.
+# Open <code>WebChimera/build_win_vc2013/FireBreath.sln</code> in Visual Studio and build it.
