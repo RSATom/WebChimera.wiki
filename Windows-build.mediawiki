@@ -3,11 +3,11 @@
 # Install Wix 3.7 (Newer version are not supported. It's optional, only if you need installer): [http://wix.codeplex.com/releases/view/99514];
 # Install OpenSSL recommended for software developers from [http://slproweb.com/products/Win32OpenSSL.html];
 # Download latest Qt sources: [http://download.qt-project.org/official_releases/qt/5.4/5.4.1/single/qt-everywhere-opensource-src-5.4.1.zip];
-# Patch Qt with patches from [https://github.com/RSATom/WebChimera/tree/master/patches];
+# Open Git Bash and run <code>git clone --recursive https://github.com/RSATom/WebChimera.git</code>;
+# Patch Qt with patches from <code>WebChimera/patches</code>;
 # Run "Developer Command Prompt for VS2013";
 # Configure Qt with command from [https://github.com/RSATom/WebChimera/blob/master/winqtconfigure.bat];
 # Build and install Qt with <code>nmake</code> and <code>nmake install</code>;
 # Set <code>QTDIR</code> environment variable to Qt root folder;
-# Open Git Bash and run <code>git clone --recursive https://github.com/RSATom/WebChimera.git</code>;
 # Run <code>prep_vc2013.bat</code> from WebChimera root folder;
 # Open <code>FireBreath.sln</code> from <code>build_win_vc2013</code> in Visual Studio and build it.
