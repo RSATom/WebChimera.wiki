@@ -1,6 +1,7 @@
 ##Globals
 
 *Read only properties:*
+* `version`: (_from v.0.2.5_)
 * `plugin`
 * `bgcolor` (+`bgcolorChanged` signal)
 * `vlcPlayer`
@@ -16,8 +17,9 @@
 * `fireQmlMessage( message )`
 * `fireQmlStringMessage( int type, string message )`: (_from v.0.2.4_)
 * `fireQmlNumberMessage( int type, int arg1, int arg2 )`: (_from v.0.2.4_)
+* `toUtf8( string data, string encoding )`: (_from v.0.2.5_)
 
-##VlcPlayer, VlcMmPlayer
+##VlcPlayer
 
 *enum `State`:*
 * `NothingSpecial`
@@ -50,6 +52,7 @@
 * `mute()`
 * `unMute()`
 * `toggleMute()`
+* `swap( VlcPlayer player )`: (_from v.0.2.5_)
 
 *Signals:*
 * `mediaPlayerMediaChanged`
@@ -182,6 +185,10 @@
 
 ##VlcSubtitle
 
+*enum `Type`:*
+* `Microdvd`: subtitles with `.sub` extension (_from v.0.2.5_)
+* `Subrip`: subtitles with `.srt` extension (_from v.0.2.5_)
+
 *Read only properties:*
 * `count`: returns the number of subtitle available.
 
@@ -191,6 +198,8 @@
 
 *Methods:*
 * `description(i)`: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
+* `load( url )`: (_from v.0.2.5_)
+* `loadFromString( Type type )`: (_from v.0.2.5_)
 
 ##VlcPlaylist
 
