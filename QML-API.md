@@ -199,7 +199,11 @@
 *Methods:*
 * `description(i)`: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
 * `load( url )`: (_from v.0.2.5_)
-* `loadFromString( Type type )`: (_from v.0.2.5_)
+* `bool loadFromString( Type type )`: (_from v.0.2.5_)
+
+*Signals:*
+* `loadFinished`: emitted on `load( url )` success (_from v.0.2.5_)
+* `loadError`: emitted on `load( url )` fail (_from v.0.2.5_)
 
 ##VlcPlaylist
 
