@@ -2,6 +2,9 @@ QML (Qt Meta-Object Language) is a simple declarative language based on JavaScri
 
 For the start lets look at the [http://editor.webchimera.org/basic basic skin].
 ```qml
+import QtQuick 2.1
+import QmlVlc 0.1
+
 Rectangle {
     id: bg
     color: bgcolor
@@ -22,6 +25,9 @@ First of all you need to be familiar with concept of anchors. You can find an [h
 
 Now in order to provide button for play/pause behaviour lets add one more rectangle
 ```qml
+import QtQuick 2.1
+import QmlVlc 0.1
+
 Rectangle {
     id: bg
     color: bgcolor
@@ -48,6 +54,9 @@ Rectangle {
 ```
 Now we have a simple white rectangle which will be our play-pause button. Try to click it.. Oh, nothing happens. Lets add now toggle pause functionality to our button.
 ```qml
+import QtQuick 2.1
+import QmlVlc 0.1
+
 Rectangle {
     id: bg
     color: bgcolor
@@ -79,32 +88,32 @@ Rectangle {
 ```
 To achieve toggle pause functionality we added a [http://qt-project.org/doc/qt-4.8/qml-mousearea.html MouseArea] element to hold user clicks. All going ok, but we want our button to change depending on player state. From [https://github.com/RSATom/WebChimera/wiki/QML-API QML API reference] we know that <code>vlcPlayer</code> object have <code>mediaPlayerPlaying</code> and <code>mediaPlayerPaused</code> events. Lets connect our button with these ones. We can achieve this with [http://qt-project.org/doc/qt-5/qml-qtqml-connections.html Connections element] as you can see in following code example.
 ```qml
+import QtQuick 2.1
+import QmlVlc 0.1
+ 
 Rectangle {
     id: bg
     color: bgcolor
-
+ 
     VlcVideoSurface {
         id: videoOutput
         source: vlcPlayer
         anchors.fill: parent
-
+ 
         MouseArea {
             anchors.fill: parent;
             onClicked: vlcPlayer.togglePause();
         }
-
+ 
         Rectangle {
             id: ppBtn
             color: 'white'
+            width: 220;
+            height: 50;
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 20
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: vlcPlayer.togglePause()
-            }
-
+ 
             Connections {
                 target: vlcPlayer
                 onMediaPlayerPlaying: ppBtn.color = 'green'
