@@ -13,11 +13,6 @@ Rectangle {
         id: videoOutput
         source: vlcPlayer
         anchors.fill: parent
-
-        MouseArea {
-            anchors.fill: parent;
-            onClicked: vlcPlayer.togglePause();
-        }
     }
 }
 ```
@@ -37,14 +32,11 @@ Rectangle {
         source: vlcPlayer
         anchors.fill: parent
 
-        MouseArea {
-            anchors.fill: parent;
-            onClicked: vlcPlayer.togglePause();
-        }
-
         Rectangle {
             id: ppBtn
             color: 'white'
+            width: 220;
+            height: 50;
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 20
@@ -52,7 +44,7 @@ Rectangle {
     }
 }
 ```
-Now we have a simple white rectangle which will be our play-pause button. Try to click it.. Oh, it works! But why? To understand this, you must also understand that there are 2 layer groups to QML, one of the layer groups is for the visual components (Rectangle, VlcVideoSurface, etc), while the second layer group that is always above the visual components, is reserved only for MouseArea. This means that all MouseArea components will always be above the Rectangles and other visual components. But if you set a second MouseArea after the first one, the second MouseArea will be above the first one. Now let's move the MouseArea in our button's component.
+To achieve toggle pause functionality we added a [MouseArea](http://qt-project.org/doc/qt-4.8/qml-mousearea.html) element to hold user clicks. All going ok, but we want our button to change depending on player state. From [QML API reference](https://github.com/RSATom/WebChimera/wiki/QML-API) we know that ``vlcPlayer`` object have ``mediaPlayerPlaying`` and ``mediaPlayerPaused`` events. Lets connect our button with these ones. We can achieve this with [Connections element](http://qt-project.org/doc/qt-5/qml-qtqml-connections.html) as you can see in following code example.
 ```qml
 import QtQuick 2.1
 import QmlVlc 0.1
@@ -69,6 +61,8 @@ Rectangle {
         Rectangle {
             id: ppBtn
             color: 'white'
+            width: 220;
+            height: 50;
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 20
