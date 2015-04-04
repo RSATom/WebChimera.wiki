@@ -44,7 +44,7 @@ Rectangle {
     }
 }
 ```
-To achieve toggle pause functionality we added a [MouseArea](http://qt-project.org/doc/qt-4.8/qml-mousearea.html) element to hold user clicks. All going ok, but we want our button to change depending on player state. From [QML API reference](https://github.com/RSATom/WebChimera/wiki/QML-API) we know that ``vlcPlayer`` object have ``mediaPlayerPlaying`` and ``mediaPlayerPaused`` events. Lets connect our button with these ones. We can achieve this with [Connections element](http://qt-project.org/doc/qt-5/qml-qtqml-connections.html) as you can see in following code example.
+To achieve toggle pause functionality we added a [http://qt-project.org/doc/qt-4.8/qml-mousearea.html MouseArea] element to hold user clicks. All going ok, but we want our button to change depending on player state. From [https://github.com/RSATom/WebChimera/wiki/QML-API QML API reference] we know that ``vlcPlayer`` object have ``mediaPlayerPlaying`` and ``mediaPlayerPaused`` events. Lets connect our button with these ones. We can achieve this with [http://qt-project.org/doc/qt-5/qml-qtqml-connections.html Connections element] as you can see in following code example.
 ```qml
 import QtQuick 2.1
 import QmlVlc 0.1
