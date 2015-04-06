@@ -112,3 +112,5 @@ Rectangle {
     }
 }
 ```
+
+*There is also a Node-Webkit demo of this example at [this repository](https://github.com/LukasBombach/nw-webchimera-demos) created and maintained by @LukasBombach *
