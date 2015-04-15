@@ -1,7 +1,13 @@
 ##Globals
 
+*enum `Platform`:* (_from v.0.2.6_)
+* `Windows`
+* `X11`
+* `OSX`
+
 *Read only properties:*
 * `version`: (_from v.0.2.5_)
+* `platform`: (_from v.0.2.6_)
 * `plugin`
 * `bgcolor` (+`bgcolorChanged` signal)
 * `vlcPlayer`
@@ -18,6 +24,7 @@
 * `fireQmlStringMessage( int type, string message )`: (_from v.0.2.4_)
 * `fireQmlNumberMessage( int type, int arg1, int arg2 )`: (_from v.0.2.4_)
 * `toUtf8( string data, string encoding )`: (_from v.0.2.5_)
+* `goHome()`: (_from v.0.2.6_)
 
 ##VlcPlayer
 
@@ -41,7 +48,7 @@
 * `mrl`
 * `position`(+`positionChanged` signal)
 * `time` (+`timeChanged` signal)
-* `volume`
+* `volume` (+`volumeChanged` signal. _from v.0.2.6_)
 
 *Methods:*
 * `play( mrl )`
@@ -174,8 +181,8 @@
 
 *Read/write properties:*
 * `track`: a value between [1-65535] which indicates the audio track to play or that is playing. a value of 0 means the audio is/will be disabled.
-* `mute`: boolean value to mute and unmute the audio.
-* `volume`: a value between [0-200] which indicates a percentage of the volume.
+* `mute` (+`muteChanged` signal. _from v.0.2.6_): boolean value to mute and unmute the audio.
+* `volume` (+`volumeChanged` signal. _from v.0.2.6_): a value between [0-200] which indicates a percentage of the volume.
 * `channel`: integer value between [1-5] that indicates which audio channel mode is used.
 * `delay`: (_from v.0.2.4_)
 
@@ -222,6 +229,7 @@
 
 *Methods:*
 * `add(mrl)`: add a playlist item.
+* `add(VlcMediaDesc)`: add a playlist item from another playlist. (_from v.0.2.6_)
 * `addWithOptions(mrl, options)`: add a playlist item with options.
 * `play()`: start playing the current playlist item.
 * `playItem(i)`: start playing the item whose identifier is i.
