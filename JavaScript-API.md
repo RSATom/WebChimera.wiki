@@ -55,6 +55,7 @@
 * `.QmlMessage( string message )` (*[Native mode](HTML-page-embedding#native-mode) only*)
 * `.QmlStringMessage( int type, string message )` (_[Native mode](HTML-page-embedding#native-mode) only_, _from v.0.2.4_)
 * `.QmlNumberMessage( int type, int arg1, int arg2 )` (_[Native mode](HTML-page-embedding#native-mode) only_, _from v.0.2.4_)
+* `.MediaPlayerStateChanged` (_from v.0.2.6_)
 
 *Subobjects:*
 * `.input`: Access input properties.
@@ -168,6 +169,10 @@
 *Methods:*
 * `.audio.toggleMute()`: boolean toggle that mutes and unmutes the audio based upon the previous state.
 * `.audio.description(i)`: give the i-th audio track name. 0 corresponds to disable and 1 to the first audio track.
+
+*Events:*
+* `.audio.MuteChanged`: (_from v.0.2.6_)
+* `.audio.VolumeChanged`: (_from v.0.2.6_)
 
 ##Subtitle object
 
