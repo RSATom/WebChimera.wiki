@@ -120,7 +120,7 @@
 * <code>.video.logo</code>: Access logo video filter properties.
 * <code>.video.deinterlace</code>:
 
-== Marquee Object ==
+== Marquee object ==
 
 ''Read/write properties:''
 
@@ -139,7 +139,7 @@
 * <code>.video.marquee.enable()</code>: enable marquee filter.
 * <code>.video.marquee.disable()</code>: disable marquee filter.
 
-== Logo Object ==
+== Logo object ==
 
 ''Read/write properties:''
 
@@ -156,7 +156,7 @@
 * <code>.video.logo.disable()</code>: disable logo video filter.
 * <code>.video.logo.file('file.png')</code>: display my file.png as logo on the screen.
 
-== Deinterlace Object ==
+== Deinterlace object ==
 
 ''Methods:''
 
@@ -260,7 +260,7 @@
 * <code>.playlist.items.remove(i)</code>: remove the item whose identifier is i from playlist.
 * <code>.playlist.items[i]</code>: return MediaDescription object for i-th item.
 
-== MediaDescription Object ==
+== MediaDescription object ==
 
 ''Read only properties:''
 
