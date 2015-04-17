@@ -1,0 +1,289 @@
+== Root object ==
+
+''Read only attributes:''
+
+* <code>.NothingSpecial</code>
+* <code>.Opening</code>
+* <code>.Buffering</code>
+* <code>.Playing</code>
+* <code>.Paused</code>
+* <code>.Stopped</code>
+* <code>.Ended</code>
+* <code>.Error</code>
+
+''Read only properties:''
+
+* <code>.version</code>: returns plugin version.
+* <code>.vlcVersion</code>: returns libvlc version.
+* <code>.playing</code>
+* <code>.length</code>
+* <code>.state</code>: returns current state.
+* <code>.qmlError</code> (''[[HTML-page-embedding#native-mode|Native mode]] only'')
+
+''Read/write properties:''
+
+* <code>.qml</code> (''[[HTML-page-embedding#native-mode|Native mode]] only'')
+* <code>.position</code>
+* <code>.time</code>
+* <code>.volume</code>
+* <code>.bgcolor</code>
+* <code>.fullscreen</code>
+
+''Methods:''
+
+* <code>.play( mrl )</code>
+* <code>.pause()</code>
+* <code>.togglePause()</code>
+* <code>.stop()</code>
+* <code>.toggleMute()</code>
+* <code>.toggleFullscreen()</code>
+* <code>.emitJsMessage( message )</code> (''[[HTML-page-embedding#native-mode|Native mode]] only'')
+
+''Events:''
+
+* <code>.MediaPlayerMediaChanged</code>
+* <code>.MediaPlayerNothingSpecial</code>: vlc is in idle state doing nothing but waiting for a command to be issued.
+* <code>.MediaPlayerOpening</code>: vlc is opening an media resource locator (MRL).
+* <code>.MediaPlayerBuffering( percents )</code>: vlc is buffering.
+* <code>.MediaPlayerPlaying</code>: vlc is playing a media.
+* <code>.MediaPlayerPaused</code>: vlc is in paused state.
+* <code>.MediaPlayerForward</code>: vlc is fastforwarding through the media (works only when an input supports forward playback).
+* <code>.MediaPlayerBackward</code>: vlc is going backwards through the media (works only when an input supports backwards playback).
+* <code>.MediaPlayerEncounteredError</code>: vlc has encountered an error and is unable to continue.
+* <code>.MediaPlayerEndReached</code>: vlc has reached the end of current playlist.
+* <code>.MediaPlayerStopped</code>:
+* <code>.MediaPlayerTimeChanged( time )</code>: time has changed. <code>time</code> is in milliseconds.
+* <code>.MediaPlayerPositionChanged( position )</code>: media position has changed.
+* <code>.MediaPlayerSeekableChanged( seekable )</code>: media seekable flag has changed.
+* <code>.MediaPlayerPausableChanged( pausable )</code>: media pausable flag has changed.
+* <code>.MediaPlayerLengthChanged</code>
+* <code>.QmlMessage( string message )</code> (''[[HTML-page-embedding#native-mode|Native mode]] only'')
+* <code>.QmlStringMessage( int type, string message )</code> (''[[HTML-page-embedding#native-mode|Native mode]] only'', ''from v.0.2.4'')
+* <code>.QmlNumberMessage( int type, int arg1, int arg2 )</code> (''[[HTML-page-embedding#native-mode|Native mode]] only'', ''from v.0.2.4'')
+* <code>.MediaPlayerStateChanged</code> (''from v.0.2.6'')
+
+''Subobjects:''
+
+* <code>.input</code>: Access input properties.
+* <code>.video</code>: Access video properties.
+* <code>.audio</code>: Access audio properties.
+* <code>.subtitle</code>: Access subtitle properties.
+* <code>.playlist</code>: Access playlist properties.
+* <code>.mediaDescription</code>: Access current media info properties.
+
+== Input object ==
+
+''Read only properties:''
+
+* <code>.input.length</code>: length of the input file in number of milliseconds. 0 is returned for 'live' streams or clips whose length cannot be determined by VLC. It returns -1 if no input is playing.
+* <code>.input.fps</code>: frames per second returned as a float (typically 60.0, 50.0, 23.976, etc...).
+* <code>.input.hasVout</code>: a boolean that returns true when the video is being displayed, it returns false when video is not displayed.
+* <code>.input.state</code>: returns current state.
+
+''Read/write properties:''
+
+* <code>.input.position</code>: normalized position in multimedia stream item given as a float value between [0.0 - 1.0].
+* <code>.input.time</code>: the absolute position in time given in milliseconds, this property can be used to seek through the stream.
+* <code>.input.rate</code>: input speed given as float (1.0 for normal speed, 0.5 for half speed, 2.0 for twice as fast, etc.).
+
+== Video object ==
+
+''Read only properties:''
+
+* <code>.video.width</code>: returns the horizontal size of the video.
+* <code>.video.height</code>: returns the vertical size of the video.
+* <code>.video.count</code>
+
+''Read/write properties:''
+
+* <code>.video.track</code>:
+* <code>.video.aspectRatio</code>: get and set the aspect ratio to use in the video screen. The property takes a string as input value. Typical values are: '1:1', '4:3', '16:9', '16:10', '221:100' and '5:4'.
+* <code>.video.crop</code>:
+* <code>.video.contrast</code>:
+* <code>.video.brightness</code>:
+* <code>.video.hue</code>:
+* <code>.video.saturation</code>:
+* <code>.video.gamma</code>:
+* <code>.video.teletext</code>: get and set teletext page to show on the video stream. This will only work if a teletext elementary stream is available in the video stream. The property takes an integer as input value [0..999] for indicating the teletext page to view, setting the value to 0 means hide teletext. On error it will return -1.
+* <code>.video.fullscreen</code>: when set to true the video will be displayed in fullscreen mode, when set to false the video will be shown inside the video output size.
+
+''note'': contrast/brightness/hue/saturation/gamma is valid only with adjust-filter=true startup option.
+
+''Methods:''
+
+* <code>.video.toggleTeletext()</code>: toggle the teletext page to overlay transparent or not, based on the previous setting.
+* <code>.video.toggleFullscreen()</code>: toggle the fullscreen mode based on the previous setting.
+
+''Subobjects:''
+
+* <code>.video.marquee</code>: Access marquee video filter properties.
+* <code>.video.logo</code>: Access logo video filter properties.
+* <code>.video.deinterlace</code>:
+
+== Marquee Object ==
+
+''Read/write properties:''
+
+* <code>.video.marquee.text</code>: display my text on the screen.
+* <code>.video.marquee.color</code>: change the text color. val is the new color to use (WHITE=0x000000, BLACK=0xFFFFFF, RED=0xFF0000, GREEN=0x00FF00, BLUE=0x0000FF...).
+* <code>.video.marquee.opacity</code>: change the text opacity, val is defined from 0 (completely transparent) to 255 (completely opaque).
+* <code>.video.marquee.position</code>: change the text position ('center', 'left', 'right', 'top', 'top-left', 'top-right', 'bottom', 'bottom-left', 'bottom-right').
+* <code>.video.marquee.refresh</code>: change the marquee refresh period.
+* <code>.video.marquee.size</code>: val define the new size for the text displayed on the screen. If the text is bigger than the screen then the text is not displayed.
+* <code>.video.marquee.timeout</code>: change the timeout value. val is defined in ms, but 0 value correspond to unlimited.
+* <code>.video.marquee.x</code>: change text abscissa.
+* <code>.video.marquee.y</code>: change text ordinate.
+
+''Methods:''
+
+* <code>.video.marquee.enable()</code>: enable marquee filter.
+* <code>.video.marquee.disable()</code>: disable marquee filter.
+
+== Logo Object ==
+
+''Read/write properties:''
+
+* <code>.video.logo.position</code>: change the text position ('center', 'left', 'right', 'top', 'top-left', 'top-right', 'bottom', 'bottom-left', 'bottom-right').
+* <code>.video.logo.opacity</code>: change the picture opacity, val is defined from 0 (completely transparent) to 255 (completely opaque).
+* <code>.video.logo.delay</code>: display each picture for a duration of 1000 ms (default) before displaying the next picture.
+* <code>.video.logo.repeat</code>: number of loops for picture animation (-1=continuous, 0=disabled, n=n-times). The default is -1 (continuous).
+* <code>.video.logo.x</code>: change the x-offset for displaying the picture counting from top-left on the screen.
+* <code>.video.logo.y</code>: change the y-offset for displaying the picture counting from top-left on the screen.
+
+''Methods:''
+
+* <code>.video.logo.enable()</code>: enable logo video filter.
+* <code>.video.logo.disable()</code>: disable logo video filter.
+* <code>.video.logo.file('file.png')</code>: display my file.png as logo on the screen.
+
+== Deinterlace Object ==
+
+''Methods:''
+
+* <code>.video.deinterlace.enable( 'mode' )</code>: enable deinterlacing with 'mode'. You can enable it with 'blend', 'bob', 'discard', 'linear', 'mean', 'x', 'yadif' or 'yadif2x' mode. Enabling too soon deinterlacing may cause some problems. You have to wait that all variable are available before enabling it.
+* <code>.video.deinterlace.disable()</code>: disable deinterlacing.
+
+== Audio object ==
+
+''Read only attributes:''
+
+* <code>.audio.Error</code>
+* <code>.audio.Stereo</code>
+* <code>.audio.ReverseStereo</code>
+* <code>.audio.Left</code>
+* <code>.audio.Right</code>
+* <code>.audio.Dolby</code>
+
+''Read only properties:''
+
+* <code>.audio.count</code>: returns the number of audio track available.
+
+''Read/write properties:''
+
+* <code>.audio.track</code>: a value between [1-65535] which indicates the audio track to play or that is playing. a value of 0 means the audio is/will be disabled.
+* <code>.audio.mute</code>: boolean value to mute and unmute the audio.
+* <code>.audio.volume</code>: a value between [0-200] which indicates a percentage of the volume.
+* <code>.audio.channel</code>: integer value between [1-5] that indicates which audio channel mode is used.
+* <code>.audio.delay</code>: integer value in milliseconds, can be positive or negative. (''from v.0.2.4'')
+
+''Methods:''
+
+* <code>.audio.toggleMute()</code>: boolean toggle that mutes and unmutes the audio based upon the previous state.
+* <code>.audio.description(i)</code>: give the i-th audio track name. 0 corresponds to disable and 1 to the first audio track.
+
+''Events:''
+
+* <code>.audio.MuteChanged</code>: (''from v.0.2.6'')
+* <code>.audio.VolumeChanged</code>: (''from v.0.2.6'')
+
+== Subtitle object ==
+
+''Read only properties:''
+
+* <code>.subtitle.count</code>: returns the number of subtitle available.
+
+''Read/write properties:''
+
+* <code>.subtitle.track</code>: get and set the subtitle track to show on the video screen. The property takes an integer as input value [1..65535]. If subtitle track is set to 0, the subtitles will be disabled. If set to a value outside the current subtitle tracks range, then it will return -1.
+* <code>.subtitle.delay</code>: integer value in milliseconds, can be positive or negative. (''from v.0.2.4'')
+
+''Methods:''
+
+* <code>.subtitle.description(i)</code>: give the i-th subtitle name. 0 correspond to disable and 1 to the first subtitle.
+
+== Playlist object ==
+
+''Read only attributes:''
+
+* <code>.playlist.Normal</code>: play till last item.
+* <code>.playlist.Loop</code>: infinite repeat all items.
+* <code>.playlist.Single</code>: play current playlist item and stop.
+
+''Read only properties:''
+
+* <code>.playlist.itemCount</code>: number that returns the amount of items currently in the playlist.
+* <code>.playlist.isPlaying</code>: a boolean that returns true if the current playlist item is playing and false when it is not playing.
+
+''Read/write properties:''
+
+* <code>.playlist.currentItem</code>: returns current item index.
+* <code>.playlist.mode</code>: playlist mode.
+
+''Methods:''
+
+* <code>.playlist.add(mrl)</code>: add a playlist item.
+* <code>.playlist.addWithOptions(mrl, options)</code>: add a playlist item with options.
+* <code>.playlist.play()</code>: start playing the current playlist item.
+* <code>.playlist.playItem(i)</code>: start playing the item whose identifier is i.
+* <code>.playlist.pause()</code>:
+* <code>.playlist.togglePause()</code>: toggle the pause state for the current playlist item.
+* <code>.playlist.stop()</code>: stop playing the current playlist item.
+* <code>.playlist.next()</code>: iterate to the next playlist item.
+* <code>.playlist.prev()</code>: iterate to the previous playlist item.
+* <code>.playlist.clear()</code>: empty the current playlist, all items will be deleted from the playlist.
+* <code>.playlist.removeItem(i)</code>: remove the item from playlist whose identifier is i.
+* <code>.playlist.advanceItem(i, count)</code>: change item position within playlist. (''from v.0.2.3'')
+
+''Subobjects:''
+
+* <code>.playlist.items</code>: return the playlist items collection.
+
+== Playlist items object ==
+
+''Read only properties:''
+
+* <code>.playlist.items.count</code>: number of items currently in the playlist.
+
+''Methods:''
+
+* <code>.playlist.items.clear()</code>: empty the current playlist, all items will be deleted from the playlist.
+* <code>.playlist.items.remove(i)</code>: remove the item whose identifier is i from playlist.
+* <code>.playlist.items[i]</code>: return MediaDescription object for i-th item.
+
+== MediaDescription Object ==
+
+''Read only properties:''
+
+* <code>.mediaDescription.artist</code>: returns artist meta information field.
+* <code>.mediaDescription.genre</code>: returns genre meta information field.
+* <code>.mediaDescription.copyright</code>: returns copyright meta information field.
+* <code>.mediaDescription.album</code>: returns album meta information field.
+* <code>.mediaDescription.trackNumber</code>: returns trackNumber meta information field.
+* <code>.mediaDescription.description</code>: returns description meta information field.
+* <code>.mediaDescription.rating</code>: returns rating meta information field.
+* <code>.mediaDescription.date</code>: returns date meta information field.
+* <code>.mediaDescription.URL</code>: returns URL meta information field.
+* <code>.mediaDescription.language</code>: returns language meta information field.
+* <code>.mediaDescription.nowPlaying</code>: returns nowPlaying meta information field.
+* <code>.mediaDescription.publisher</code>: returns publisher meta information field.
+* <code>.mediaDescription.encodedBy</code>: returns encodedBy meta information field.
+* <code>.mediaDescription.artworkURL</code>: returns artworkURL meta information field.
+* <code>.mediaDescription.trackID</code>: returns trackID meta information field.
+* <code>.mediaDescription.mrl</code>:
+
+''Read/write properties:''
+
+* <code>.mediaDescription.title</code>: returns title meta information field.
+* <code>.mediaDescription.setting</code>: returns setting meta information field.
+* <code>.mediaDescription.disabled</code>: allow skip playlist item on <code>next()</code>/<code>prev()</code>. (''from v0.2.3'')
+
