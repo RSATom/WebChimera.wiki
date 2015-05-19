@@ -1,1 +1,1 @@
-Wiki page moved to http://wiki.webchimera.org/Plugin_QML_API
+Moved to http://wiki.webchimera.org/Plugin_QML_API
