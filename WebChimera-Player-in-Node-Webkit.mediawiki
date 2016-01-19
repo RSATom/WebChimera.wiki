@@ -1,0 +1,59 @@
+== Instant Demo ==
+
+The demo can be downloaded from [https://github.com/jaruba/WebChimeraPlayerNW/archive/master.zip this link] and is usually already updated to the latest WebChimera Plugin, Player and Node-Webkit versions.
+
+This is only a Windows demo though, to recreate the demo on OSX, please follow the steps from [https://github.com/jaruba/WebChimeraPlayerNW/blob/master/README.md this README.md]
+
+Project repository: [https://github.com/jaruba/WebChimeraPlayerNW Node-Webkit - WebChimera Developer Kit]
+
+<br />
+
+== Embedding WebChimera Plugin in your App - Windows ==
+
+First go to [http://nwjs.io/ this link] and download '''Node-Webkit for Windows 32bit'''. (WebChimera Plugin only works in the 32bit version on Windows)
+
+Download the latest .zip archive of WebChimera Plugin from [https://github.com/RSATom/WebChimera/releases this link].
+
+Unpack the contents to the <code>/plugins</code> folder of your Node-Webkit folder. If this folder does not exist, create it.
+
+Now open <code>package.json</code> (if it does not exist in your main node-webkit folder, then create it) and add these lines:
+
+<source lang="javascript">{
+  "name": "[my-app-name]",
+  "main": "app://[my-app-name]/index.html",
+  "chromium-args": "--load-plugin=plugins\\npWebChimera.dll",
+  "webkit": {
+    "plugin": true
+  }
+}</source>
+
+Remember to change <code>[my-app-name]</code> to the name of your app in the <code>"name"</code> and <code>"main"</code> properties.
+
+<br />
+
+== Embedding WebChimera Plugin in your App - OSX ==
+
+First go to [http://nwjs.io/ this link] and download '''Node-Webkit for OSX 64bit'''. (WebChimera Plugin only works in the 64bit version on OSX)
+
+Download the latest WebChimera Plugin for Mac from [http://www.webchimera.org/download the download page].
+
+From your downloaded WebChimera disk image, copy the file '''WebChimera.plugin''' to the <code>/plugins</code> folder of your Node-Webkit folder. If this folder does not exist, create it.
+
+Now open <code>package.json</code> (if it does not exist in your main node-webkit folder, then create it) and add these lines:
+
+<source lang="javascript">{
+  "name": "[my-app-name]",
+  "main": "app://[my-app-name]/index.html",
+  "chromium-args": "--load-plugin=plugins/WebChimera.plugin",
+  "webkit": {
+    "plugin": true
+  }
+}</source>
+
+Remember to change <code>[my-app-name]</code> to the name of your app in the <code>"name"</code> and <code>"main"</code> properties.
+
+<br />
+
+== Embedding WebChimera Player in your App ==
+
+WebChimera Player is embedded the same way in Node-Webkit as in a normal browser page, to learn more about embedding WebChimera Player, please visit [[Player Embedding|this page]].
