@@ -1,4 +1,3 @@
-<yambe:breadcrumb>WebChimera Wiki|Home</yambe:breadcrumb>
 == Root object ==
 
 <br />
